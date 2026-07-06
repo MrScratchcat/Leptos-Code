@@ -47,24 +47,19 @@
 
 ### Installation
 
-```bash
-# YOLO
-curl -fsSL https://opencode.ai/install | bash
+Leptos Code is a source fork and ships no prebuilt binaries, so it installs from
+source. The one-liner installs [Bun](https://bun.sh) if needed, clones this repo,
+installs dependencies, and puts a `leptoscode` launcher on your PATH:
 
-# Package managers
-npm i -g leptoscode-ai@latest        # or bun/pnpm/yarn
-scoop install leptoscode             # Windows
-choco install leptoscode             # Windows
-brew install anomalyco/tap/leptoscode # macOS and Linux (recommended, always up to date)
-brew install leptoscode              # macOS and Linux (official brew formula, updated less)
-sudo pacman -S leptoscode            # Arch Linux (Stable)
-paru -S leptoscode-bin               # Arch Linux (Latest from AUR)
-mise use -g leptoscode               # Any OS
-nix run nixpkgs#leptoscode           # or github:anomalyco/leptoscode for latest dev branch
+```bash
+curl -fsSL https://raw.githubusercontent.com/MrScratchcat/Leptos-Code/main/install.sh | bash
 ```
 
-> [!TIP]
-> Remove versions older than 0.1.x before installing.
+Re-run it any time to update. Requires `git` and `bash` (Linux/macOS/WSL).
+
+> [!NOTE]
+> The package-manager installs from upstream opencode (npm, Homebrew, Scoop,
+> pacman, nix) are **not** published for this fork — use the curl command above.
 
 ### Desktop App (BETA)
 
@@ -86,17 +81,17 @@ scoop bucket add extras; scoop install extras/leptoscode-desktop
 
 #### Installation Directory
 
-The install script respects the following priority order for the installation path:
+The install script places the `leptoscode` launcher using this priority order:
 
 1. `$LEPTOSCODE_INSTALL_DIR` - Custom installation directory
 2. `$XDG_BIN_DIR` - XDG Base Directory Specification compliant path
 3. `$HOME/bin` - Standard user binary directory (if it exists or can be created)
-4. `$HOME/.leptoscode/bin` - Default fallback
+4. `$HOME/.local/bin` - Default fallback
 
 ```bash
 # Examples
-LEPTOSCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://opencode.ai/install | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://opencode.ai/install | bash
+LEPTOSCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://raw.githubusercontent.com/MrScratchcat/Leptos-Code/main/install.sh | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://raw.githubusercontent.com/MrScratchcat/Leptos-Code/main/install.sh | bash
 ```
 
 ### Agents
