@@ -1,0 +1,78 @@
+import { Config } from "effect"
+
+export function truthy(key: string) {
+  const value = process.env[key]?.toLowerCase()
+  return value === "true" || value === "1"
+}
+
+const copy = process.env["LEPTOSCODE_EXPERIMENTAL_DISABLE_COPY_ON_SELECT"]
+const fff = process.env["LEPTOSCODE_DISABLE_FFF"]
+
+function enabledByExperimental(key: string) {
+  return process.env[key] === undefined ? truthy("LEPTOSCODE_EXPERIMENTAL") : truthy(key)
+}
+
+export const Flag = {
+  OTEL_EXPORTER_OTLP_ENDPOINT: process.env["OTEL_EXPORTER_OTLP_ENDPOINT"],
+  OTEL_EXPORTER_OTLP_HEADERS: process.env["OTEL_EXPORTER_OTLP_HEADERS"],
+
+  LEPTOSCODE_AUTO_HEAP_SNAPSHOT: truthy("LEPTOSCODE_AUTO_HEAP_SNAPSHOT"),
+  LEPTOSCODE_GIT_BASH_PATH: process.env["LEPTOSCODE_GIT_BASH_PATH"],
+  LEPTOSCODE_CONFIG: process.env["LEPTOSCODE_CONFIG"],
+  LEPTOSCODE_CONFIG_CONTENT: process.env["LEPTOSCODE_CONFIG_CONTENT"],
+  LEPTOSCODE_DISABLE_AUTOUPDATE: truthy("LEPTOSCODE_DISABLE_AUTOUPDATE"),
+  LEPTOSCODE_ALWAYS_NOTIFY_UPDATE: truthy("LEPTOSCODE_ALWAYS_NOTIFY_UPDATE"),
+  LEPTOSCODE_DISABLE_PRUNE: truthy("LEPTOSCODE_DISABLE_PRUNE"),
+  LEPTOSCODE_DISABLE_TERMINAL_TITLE: truthy("LEPTOSCODE_DISABLE_TERMINAL_TITLE"),
+  LEPTOSCODE_SHOW_TTFD: truthy("LEPTOSCODE_SHOW_TTFD"),
+  LEPTOSCODE_DISABLE_AUTOCOMPACT: truthy("LEPTOSCODE_DISABLE_AUTOCOMPACT"),
+  LEPTOSCODE_DISABLE_MODELS_FETCH: truthy("LEPTOSCODE_DISABLE_MODELS_FETCH"),
+  LEPTOSCODE_DISABLE_MOUSE: truthy("LEPTOSCODE_DISABLE_MOUSE"),
+  LEPTOSCODE_FAKE_VCS: process.env["LEPTOSCODE_FAKE_VCS"],
+  LEPTOSCODE_SERVER_PASSWORD: process.env["LEPTOSCODE_SERVER_PASSWORD"],
+  LEPTOSCODE_SERVER_USERNAME: process.env["LEPTOSCODE_SERVER_USERNAME"],
+  LEPTOSCODE_DISABLE_FFF: fff === undefined ? process.platform === "win32" : truthy("LEPTOSCODE_DISABLE_FFF"),
+
+  // Experimental
+  LEPTOSCODE_EXPERIMENTAL_FILEWATCHER: Config.boolean("LEPTOSCODE_EXPERIMENTAL_FILEWATCHER").pipe(
+    Config.withDefault(false),
+  ),
+  LEPTOSCODE_EXPERIMENTAL_DISABLE_FILEWATCHER: Config.boolean("LEPTOSCODE_EXPERIMENTAL_DISABLE_FILEWATCHER").pipe(
+    Config.withDefault(false),
+  ),
+  LEPTOSCODE_EXPERIMENTAL_DISABLE_COPY_ON_SELECT:
+    copy === undefined ? process.platform === "win32" : truthy("LEPTOSCODE_EXPERIMENTAL_DISABLE_COPY_ON_SELECT"),
+  LEPTOSCODE_MODELS_URL: process.env["LEPTOSCODE_MODELS_URL"],
+  LEPTOSCODE_MODELS_PATH: process.env["LEPTOSCODE_MODELS_PATH"],
+  LEPTOSCODE_DB: process.env["LEPTOSCODE_DB"],
+
+  LEPTOSCODE_WORKSPACE_ID: process.env["LEPTOSCODE_WORKSPACE_ID"],
+  LEPTOSCODE_EXPERIMENTAL_WORKSPACES: enabledByExperimental("LEPTOSCODE_EXPERIMENTAL_WORKSPACES"),
+
+  // Evaluated at access time (not module load) because tests, the CLI, and
+  // external tooling set these env vars at runtime.
+  get LEPTOSCODE_DISABLE_PROJECT_CONFIG() {
+    return truthy("LEPTOSCODE_DISABLE_PROJECT_CONFIG")
+  },
+  get LEPTOSCODE_EXPERIMENTAL_REFERENCES() {
+    return enabledByExperimental("LEPTOSCODE_EXPERIMENTAL_REFERENCES")
+  },
+  get LEPTOSCODE_TUI_CONFIG() {
+    return process.env["LEPTOSCODE_TUI_CONFIG"]
+  },
+  get LEPTOSCODE_CONFIG_DIR() {
+    return process.env["LEPTOSCODE_CONFIG_DIR"]
+  },
+  get LEPTOSCODE_PURE() {
+    return truthy("LEPTOSCODE_PURE")
+  },
+  get LEPTOSCODE_PERMISSION() {
+    return process.env["LEPTOSCODE_PERMISSION"]
+  },
+  get LEPTOSCODE_PLUGIN_META_FILE() {
+    return process.env["LEPTOSCODE_PLUGIN_META_FILE"]
+  },
+  get LEPTOSCODE_CLIENT() {
+    return process.env["LEPTOSCODE_CLIENT"] ?? "cli"
+  },
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://v2-8-13.turborepo.dev/schema.json",
+  "globalEnv": ["CI", "LEPTOSCODE_DISABLE_SHARE"],
+  "globalPassThroughEnv": ["CI", "LEPTOSCODE_DISABLE_SHARE"],
+  "tasks": {
+    "typecheck": {},
+    "build": {
+      "dependsOn": [],
+      "outputs": ["dist/**"]
+    },
+    "leptoscode#test": {
+      "dependsOn": ["^build"],
+      "outputs": [],
+      "passThroughEnv": ["*"]
+    },
+    "@leptoscode/core#test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@leptoscode/app#test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@leptoscode/ui#test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@leptoscode/session-ui#test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    }
+  }
+}

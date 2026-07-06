@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=LeptosCode
+Exec=/opt/LeptosCode/ai.leptoscode.desktop %U
+Terminal=false
+Type=Application
+Icon=ai.leptoscode.desktop
+StartupWMClass=ai.leptoscode.desktop
+NoDisplay=true
+Comment=Open source AI coding agent
+Categories=Development;
